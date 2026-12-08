@@ -113,6 +113,13 @@ prepare_preset() {
 
   echo "Copied LUG patches to ./wine-tkg-userpatches/"
 
+  # xrtest: extra patches from this fork, applied after the LUG patches
+  for file in "$SCRIPT_DIR"/extra-patches/*.patch; do
+    [ -e "$file" ] || continue
+    cp "$file" "./wine-tkg-userpatches/$(basename "${file%.patch}").mypatch"
+    echo "Copied extra patch $(basename "$file")"
+  done
+
   if [ -n "$wine_version" ]; then
     sed -i "s/staging_version=\"\"/staging_version=\"v$wine_version\"/" "$TMP_BUILD_DIR/$config"
     sed -i "s/plain_version=\"\"/plain_version=\"wine-$wine_version\"/" "$TMP_BUILD_DIR/$config"
